@@ -9,7 +9,7 @@ import {
 } from "../utils/event-date.ts";
 
 interface Props {
-	gridSize: number;
+	gridSize?: number;
 	old: number;
 	hideFlyers?: boolean;
 	heading?: string;
@@ -28,6 +28,7 @@ const baseUrl = import.meta.env.BASE_URL;
 const fallbackImageSizes = "min(80vw, 620px)";
 
 const events = await getCollection("events");
+const maxEvents = gridSize ?? events.length;
 const eventsToUse: typeof events = [];
 const eventsSorted = events.toSorted((a, b) => {
 	const aDate = a.data.date;
@@ -52,7 +53,7 @@ const [eventsAfter, eventsBefore] = eventsSorted.reduce(
 	},
 	[[], []] as Array<typeof events>,
 );
-const numberToGrabFromAfter = gridSize - old;
+const numberToGrabFromAfter = maxEvents - old;
 if (numberToGrabFromAfter > 0) {
 	eventsAfter
 		.slice(
@@ -66,7 +67,7 @@ if (numberToGrabFromAfter > 0) {
 }
 while (
 	old > 0 &&
-	eventsToUse.length < gridSize &&
+	eventsToUse.length < maxEvents &&
 	eventsBefore &&
 	eventsBefore.length > 0
 ) {

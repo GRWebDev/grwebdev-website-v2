@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T16:08:08.484Z",
+  "generatedAt": "2026-12-22T18:54:53.932Z",
   "title": "Design System: GRWebDev",
   "extensions": {
     "colorMeta": {
@@ -102,7 +102,7 @@
       },
       "hero": {
         "displayName": "Homepage hero",
-        "purpose": "Homepage-only viewport-fluid headline."
+        "purpose": "Homepage headline in Home.astro, using calc(2em + 1.5em * var(--fluid-font-progress)) relative to inherited body size."
       },
       "headline": {
         "displayName": "Page heading",
@@ -130,7 +130,7 @@
       },
       "nav-wide": {
         "displayName": "Expanded navigation",
-        "purpose": "Links beside donation in the expanded header."
+        "purpose": "Body-sized 1.125rem navigation beside donation in the expanded header, matching the disclosure link size."
       }
     },
     "shadows": [

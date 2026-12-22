@@ -136,9 +136,7 @@ test("homepage reveals the events page with all available flyers in each section
 	).toBeVisible();
 	const upcoming = page.getByRole("region", { name: "Upcoming", exact: true });
 	const recent = page.getByRole("region", { name: "Recent", exact: true });
-	await expect(upcoming.locator(".event-grid a")).toHaveCount(
-		Math.min(8, upcomingCount),
-	);
+	await expect(upcoming.locator(".event-grid a")).toHaveCount(upcomingCount);
 	await expect(recent.locator(".event-grid a")).toHaveCount(
 		Math.min(8, files.length - upcomingCount),
 	);
@@ -156,7 +154,7 @@ test("homepage reveals the events page with all available flyers in each section
 					}) === upcoming,
 			)
 			.sort();
-		const selected = upcoming ? dates.slice(0, 8) : dates.slice(-8);
+		const selected = upcoming ? dates : dates.slice(-8);
 		const links = page
 			.getByRole("region", { name: section, exact: true })
 			.locator(".event-grid a");
@@ -171,7 +169,7 @@ test("homepage reveals the events page with all available flyers in each section
 	for (const width of [320, 390, 768, 1440, 1920]) {
 		await page.setViewportSize({ width, height: 900 });
 		await expect(page.locator(".event-grid a:visible")).toHaveCount(
-			Math.min(8, upcomingCount) + Math.min(8, files.length - upcomingCount),
+			upcomingCount + Math.min(8, files.length - upcomingCount),
 		);
 	}
 });
