@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-01T02:20:49.924Z",
+  "generatedAt": "2026-12-22T16:08:08.484Z",
   "title": "Design System: GRWebDev",
   "extensions": {
     "colorMeta": {
@@ -8,76 +8,91 @@
         "role": "primary",
         "displayName": "Stage Black",
         "tonalRamp": [
-          "oklch(0.1034 0 0)",
           "oklch(0.1867 0 0)",
-          "oklch(0.27 0 0)",
+          "oklch(0.2700 0 0)",
           "oklch(0.3533 0 0)",
           "oklch(0.4366 0 0)",
-          "oklch(0.5199 0 0)",
           "oklch(0.6032 0 0)",
           "oklch(0.6865 0 0)",
-          "oklch(0.7698 0 0)",
           "oklch(0.8531 0 0)",
-          "oklch(0.9364 0 0)",
-          "oklch(1.0197 0 0)"
-        ]
+          "oklch(0.9364 0 0)"
+        ],
+        "canonical": "oklch(from var(--gray-100) l c h)"
       },
       "signal-red": {
         "role": "secondary",
         "displayName": "Signal Red",
         "tonalRamp": [
-          "oklch(0.067 0.1984 29.23)",
           "oklch(0.1503 0.1984 29.23)",
           "oklch(0.2336 0.1984 29.23)",
           "oklch(0.3169 0.1984 29.23)",
           "oklch(0.4002 0.1984 29.23)",
           "oklch(0.4835 0.1984 29.23)",
-          "oklch(0.5668 0.1984 29.23)",
           "oklch(0.6501 0.1984 29.23)",
-          "oklch(0.7334 0.1984 29.23)",
           "oklch(0.8167 0.1984 29.23)",
-          "oklch(0.9 0.1984 29.23)"
-        ]
+          "oklch(0.9000 0.1984 29.23)"
+        ],
+        "canonical": "oklch(from var(--red-500) l c h)"
       },
       "room-light": {
         "role": "neutral",
         "displayName": "Room Light",
         "tonalRamp": [
-          "oklch(0.1034 0 0)",
           "oklch(0.1867 0 0)",
-          "oklch(0.27 0 0)",
+          "oklch(0.2700 0 0)",
           "oklch(0.3533 0 0)",
           "oklch(0.4366 0 0)",
-          "oklch(0.5199 0 0)",
           "oklch(0.6032 0 0)",
           "oklch(0.6865 0 0)",
-          "oklch(0.7698 0 0)",
           "oklch(0.8531 0 0)",
-          "oklch(0.9364 0 0)",
-          "oklch(1.0197 0 0)"
-        ]
+          "oklch(0.9364 0 0)"
+        ],
+        "canonical": "oklch(from var(--gray-1000) l c h)"
       },
       "charcoal-shadow": {
         "role": "neutral",
-        "displayName": "Charcoal Shadow"
+        "displayName": "Charcoal Shadow",
+        "canonical": "oklch(from var(--gray-700) l c h)",
+        "tonalRamp": [
+          "oklch(0.1867 0 0)",
+          "oklch(0.2700 0 0)",
+          "oklch(0.3533 0 0)",
+          "oklch(0.4366 0 0)",
+          "oklch(0.6032 0 0)",
+          "oklch(0.6865 0 0)",
+          "oklch(0.8531 0 0)",
+          "oklch(0.9364 0 0)"
+        ]
       },
       "header-divider": {
         "role": "neutral",
-        "displayName": "Header Divider"
+        "displayName": "Header Divider",
+        "canonical": "oklch(from var(--gray-900) l c h)",
+        "tonalRamp": [
+          "oklch(0.1867 0 0)",
+          "oklch(0.2700 0 0)",
+          "oklch(0.3533 0 0)",
+          "oklch(0.4366 0 0)",
+          "oklch(0.6032 0 0)",
+          "oklch(0.6865 0 0)",
+          "oklch(0.8531 0 0)",
+          "oklch(0.9364 0 0)"
+        ]
       },
       "footer-red-wash": {
         "role": "neutral",
-        "displayName": "Footer Red Wash"
-      },
-      "overlay-black": {
-        "role": "neutral",
-        "displayName": "Overlay Black",
-        "canonical": "var(--overlay-base-clr), derived from --gray-base at zero lightness"
-      },
-      "hero-overlay": {
-        "role": "neutral",
-        "displayName": "Hero Overlay",
-        "canonical": "var(--hero-overlay-clr), Overlay Black at 55% opacity"
+        "displayName": "Footer Red Wash",
+        "canonical": "oklch(from var(--red-950) l c h / 0.075)",
+        "tonalRamp": [
+          "oklch(0.1503 0.1984 29.23 / 0.075)",
+          "oklch(0.2336 0.1984 29.23 / 0.075)",
+          "oklch(0.3169 0.1984 29.23 / 0.075)",
+          "oklch(0.4002 0.1984 29.23 / 0.075)",
+          "oklch(0.4835 0.1984 29.23 / 0.075)",
+          "oklch(0.6501 0.1984 29.23 / 0.075)",
+          "oklch(0.8167 0.1984 29.23 / 0.075)",
+          "oklch(0.9000 0.1984 29.23 / 0.075)"
+        ]
       }
     },
     "typographyMeta": {
@@ -126,16 +141,11 @@
       },
       {
         "name": "disclosure-lift",
-        "value": "0 0.4rem 0.45rem oklch(from var(--gray-100) l c h / 0.2)",
+        "value": "0 0.4em 0.45em oklch(from var(--gray-100) l c h / 0.2)",
         "purpose": "Compact disclosure panel; removed when links join the wide header row."
       }
     ],
     "motion": [
-      {
-        "name": "menu-mark",
-        "value": "transform 160ms ease-out",
-        "purpose": "Rotates the menu mark; reduced-motion rules shorten transitions."
-      },
       {
         "name": "route-slide-duration",
         "value": "var(--route-slide-duration)",
@@ -250,23 +260,23 @@
       "refersTo": "nav-link",
       "description": "Disclosure navigation link, with current-page and keyboard-focus states.",
       "html": "<nav aria-label=\"Sample primary navigation\"><a class=\"ds-nav-link\" href=\"/about/\" aria-current=\"page\">About</a></nav>",
-      "css": ".ds-nav-link { font-family: \"Open Sans Variable\", sans-serif; font-size: 1.125rem; line-height: 1.5; align-items: center; display: inline-flex; color: var(--primary-clr, oklch(0.1867 0 0)); min-block-size: 2.75rem; padding-inline: 1rem; text-decoration: none; text-underline-offset: 0.28em; overflow-wrap: anywhere; } .ds-nav-link:hover, .ds-nav-link:focus-visible { text-decoration: underline; } .ds-nav-link[aria-current=\"page\"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--secondary-clr, oklch(0.4835 0.1984 29.23)); } .ds-nav-link[aria-current=\"page\"]:hover { text-decoration-thickness: 0.12em; } .ds-nav-link:focus-visible { outline: 2px solid var(--secondary-clr, oklch(0.4835 0.1984 29.23)); outline-offset: 0.2em; }"
+      "css": ".ds-nav-link { font-family: \"Open Sans Variable\", sans-serif; font-size: 1.125rem; line-height: 1.5; align-items: center; display: inline-flex; color: var(--primary-clr, oklch(0.1867 0 0)); min-block-size: 2.5em; padding-inline: 1em; text-decoration: none; text-underline-offset: 0.28em; overflow-wrap: anywhere; } .ds-nav-link:hover, .ds-nav-link:focus-visible { text-decoration: underline; } .ds-nav-link[aria-current=\"page\"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--secondary-clr, oklch(0.4835 0.1984 29.23)); } .ds-nav-link[aria-current=\"page\"]:hover { text-decoration-thickness: 0.12em; } .ds-nav-link:focus-visible { outline: 2px solid var(--secondary-clr, oklch(0.4835 0.1984 29.23)); outline-offset: 0.2em; }"
     },
     {
       "name": "Donation campaign fallback",
       "kind": "button",
       "refersTo": "donate-link",
       "description": "The actual campaign anchor used when Givebutter is unavailable, not a general-purpose native button.",
-      "html": "<a class=\"ds-donate\" href=\"https://givebutter.com/grwebdev-build-fund-23\" target=\"_blank\" rel=\"noopener noreferrer\">Donate to GRWebDev</a>",
-      "css": ".ds-donate { font-family: \"Open Sans Variable\", sans-serif; font-size: 1.125rem; line-height: 1.5; align-items: center; display: inline-flex; justify-content: center; min-block-size: 44px; max-inline-size: 100%; padding: 0.35em clamp(0.75rem, 3cqi, 1.15rem); background: var(--secondary-clr, oklch(0.4835 0.1984 29.23)); color: var(--tertiary-clr, oklch(1 0 0)); font-weight: 700; border-radius: 0; text-align: center; overflow-wrap: anywhere; text-decoration: none; } .ds-donate:hover, .ds-donate:focus-visible { text-decoration: underline; text-decoration-thickness: 0.12em; text-underline-offset: 0.24em; } .ds-donate:focus-visible { outline: 2px solid var(--secondary-clr, oklch(0.4835 0.1984 29.23)); outline-offset: 0.2em; }"
+      "html": "<a class=\"ds-donate\" href=\"https://givebutter.com/supportgrwebdev\" target=\"_blank\" rel=\"noopener noreferrer\">Donate to GRWebDev</a>",
+      "css": ".ds-donate { font-family: \"Open Sans Variable\", sans-serif; font-size: 1.125rem; line-height: 1.5; align-items: center; display: inline-flex; justify-content: center; min-block-size: 44px; max-inline-size: 100%; padding: 0.35em calc(0.667em + 0.333em * var(--fluid-font-progress, 1)); background: var(--secondary-clr, oklch(0.4835 0.1984 29.23)); color: var(--tertiary-clr, oklch(1 0 0)); font-weight: 700; border-radius: 0; text-align: center; overflow-wrap: anywhere; text-decoration: none; } .ds-donate:hover, .ds-donate:focus-visible { text-decoration: underline; text-decoration-thickness: 0.12em; text-underline-offset: 0.24em; } .ds-donate:focus-visible { outline: 2px solid var(--secondary-clr, oklch(0.4835 0.1984 29.23)); outline-offset: 0.2em; }"
     },
     {
       "name": "Native navigation disclosure",
       "kind": "nav",
       "refersTo": "navigation-disclosure",
       "description": "Compact details/summary navigation with native open state. This sample shows the baseline, not wide-header placement.",
-      "html": "<nav class=\"ds-menu\" aria-label=\"Sample navigation\"><details><summary aria-label=\"Toggle navigation menu\"><span class=\"ds-menu-mark\" aria-hidden=\"true\"></span></summary><div class=\"ds-menu-content\"><a href=\"/board/\">Board</a><a href=\"/sponsors/\">Sponsors</a><a href=\"/about/\">About</a><a href=\"https://givebutter.com/grwebdev-build-fund-23\" target=\"_blank\" rel=\"noopener noreferrer\">Donate to GRWebDev</a></div></details></nav>",
-      "css": ".ds-menu { font-family: \"Open Sans Variable\", sans-serif; font-size: 1.125rem; line-height: 1.5; color: var(--primary-clr, oklch(0.1867 0 0)); background: var(--tertiary-clr, oklch(1 0 0)); position: relative; } .ds-menu summary { align-items: center; display: inline-flex; justify-content: center; inline-size: 2.75rem; block-size: 3.5rem; padding-inline: 0.75rem; list-style: none; cursor: pointer; } .ds-menu summary::-webkit-details-marker { display: none; } .ds-menu summary:focus-visible, .ds-menu a:focus-visible { outline: 2px solid var(--secondary-clr, oklch(0.4835 0.1984 29.23)); outline-offset: 0.2em; } .ds-menu-mark, .ds-menu-mark::before, .ds-menu-mark::after { display: block; inline-size: 1.25rem; block-size: 2px; background: currentColor; position: relative; transition: transform 160ms ease-out; } .ds-menu-mark::before, .ds-menu-mark::after { content: \"\"; position: absolute; inset-inline-start: 0; } .ds-menu-mark::before { inset-block-start: -0.4rem; } .ds-menu-mark::after { inset-block-start: 0.4rem; } .ds-menu details[open] .ds-menu-mark { background: transparent; } .ds-menu details[open] .ds-menu-mark::before { inset-block-start: 0; transform: rotate(45deg); } .ds-menu details[open] .ds-menu-mark::after { inset-block-start: 0; transform: rotate(-45deg); } .ds-menu-content { background: var(--tertiary-clr, oklch(1 0 0)); padding: 0.5rem; max-block-size: 60svh; overflow-y: auto; box-shadow: 0 0.4rem 0.45rem oklch(from var(--primary-clr, oklch(0.1867 0 0)) l c h / 0.2); } .ds-menu a { align-items: center; display: flex; min-block-size: 2.75rem; padding-inline: 1rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; } .ds-menu a:hover, .ds-menu a:focus-visible { text-decoration: underline; } @media (prefers-reduced-motion: reduce) { .ds-menu-mark, .ds-menu-mark::before, .ds-menu-mark::after { transition-duration: 0.01ms; } }"
+      "html": "<nav class=\"ds-menu\" aria-label=\"Sample navigation\"><details><summary aria-label=\"Toggle navigation menu\"><svg class=\"ds-menu-mark\" aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 5h16M4 12h16M4 19h16\"/></svg><svg class=\"ds-menu-close\" aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"m18 6-12 12M6 6l12 12\"/></svg></summary><div class=\"ds-menu-content\"><a href=\"/board/\">Board</a><a href=\"/sponsors/\">Sponsors</a><a href=\"/about/\">About</a><a href=\"https://givebutter.com/supportgrwebdev\" target=\"_blank\" rel=\"noopener noreferrer\">Donate to GRWebDev</a></div></details></nav>",
+      "css": ".ds-menu { font-family: \"Open Sans Variable\", sans-serif; font-size: 1.125rem; line-height: 1.5; color: var(--primary-clr, oklch(0.1867 0 0)); background: var(--tertiary-clr, oklch(1 0 0)); position: relative; } .ds-menu summary { align-items: center; box-sizing: border-box; display: inline-flex; justify-content: center; min-inline-size: 44px; min-block-size: 44px; margin-inline-start: -0.35em; padding: 0.35em; font-size: 1.5em; list-style: none; cursor: pointer; } .ds-menu summary::-webkit-details-marker { display: none; } .ds-menu summary:focus-visible, .ds-menu a:focus-visible { outline: 2px solid var(--secondary-clr, oklch(0.4835 0.1984 29.23)); outline-offset: 0.2em; } .ds-menu-mark, .ds-menu-close { display: block; flex-shrink: 0; width: 1em; height: 1em; } .ds-menu-close, .ds-menu details[open] .ds-menu-mark { display: none; } .ds-menu details[open] .ds-menu-close { display: block; } .ds-menu-content { background: var(--tertiary-clr, oklch(1 0 0)); padding: 0.5em; max-block-size: 60svh; overflow-y: auto; box-shadow: 0 0.4em 0.45em oklch(from var(--primary-clr, oklch(0.1867 0 0)) l c h / 0.2); } .ds-menu a { align-items: center; display: flex; min-block-size: 2.5em; padding-inline: 1em; color: inherit; text-decoration: none; overflow-wrap: anywhere; } .ds-menu a:hover, .ds-menu a:focus-visible { text-decoration: underline; }"
     },
     {
       "name": "Event link caption",
@@ -316,7 +326,7 @@
       },
       {
         "name": "The One Family Rule",
-        "body": "Stay with Open Sans Variable unless there is a deliberate brand reason to add another family. The current system gets its range from weight, width, scale, and layout.",
+        "body": "Use Open Sans throughout unless there is a deliberate brand reason to add another family. The current system gets its range from weight, width, scale, and layout.",
         "section": "typography"
       },
       {
