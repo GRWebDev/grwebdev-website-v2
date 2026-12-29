@@ -4,9 +4,13 @@ test("only the first Upcoming flyer receives eager loading and high priority", a
 	page,
 }) => {
 	await page.setViewportSize({ width: 390, height: 900 });
-	await page.goto("/events/", { waitUntil: "networkidle" });
-	const flyers = page.locator(".event-grid img");
-	await expect(flyers.first()).toHaveAttribute("loading", "eager");
+	await page.goto("/events/");
+	const upcomingFlyers = page
+		.getByRole("region", { name: "Upcoming", exact: true })
+		.locator("img");
+	await expect(upcomingFlyers.first()).toHaveAttribute("loading", "eager");
+	await expect(upcomingFlyers.first()).toHaveAttribute("fetchpriority", "high");
+	await expect(upcomingFlyers.nth(1)).toHaveAttribute("loading", "lazy");
 	await expect(page.locator(".event-grid img[loading=eager]")).toHaveCount(1);
 	await expect(page.locator(".event-grid img[fetchpriority=high]")).toHaveCount(
 		1,
