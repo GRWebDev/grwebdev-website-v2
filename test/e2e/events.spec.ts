@@ -1,9 +1,9 @@
-import { readdir } from "node:fs/promises";
 import { expect, test } from "playwright/test";
 import {
 	formatEventDate,
 	isEventUpcoming,
 } from "../../src/utils/event-date.ts";
+import { readEventCalendar } from "./fixtures/event-calendar.ts";
 
 test.use({ javaScriptEnabled: false });
 
@@ -104,10 +104,7 @@ test("event captions wrap long and multilingual text at enlarged sizes", async (
 test("homepage reveals the events page with all available flyers in each section", async ({
 	page,
 }) => {
-	const now = new Date();
-	const files = await readdir(
-		new URL("../../src/content/Events/", import.meta.url),
-	);
+	const { files, now } = await readEventCalendar();
 	const upcomingCount = files.filter((file) =>
 		isEventUpcoming({
 			date: new Date(file.slice(0, 10)),

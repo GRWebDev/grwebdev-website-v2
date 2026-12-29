@@ -1,8 +1,10 @@
 import { cp, mkdtemp, realpath, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { mock } from "node:test";
 import { fileURLToPath } from "node:url";
 import { dev } from "astro";
+import { readEventCalendar } from "./fixtures/event-calendar.ts";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
 const fixtureRoot = await realpath(
@@ -53,6 +55,8 @@ try {
 			{ recursive: true },
 		);
 	}
+	const { now } = await readEventCalendar();
+	mock.timers.enable({ apis: ["Date"], now });
 	server = await dev({
 		root: fixtureRoot,
 		server: { host: "127.0.0.1", port: 4397 },
