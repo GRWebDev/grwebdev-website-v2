@@ -6,6 +6,11 @@ test("navigation and page content remain usable at 200% text size", async ({
 	await page.route("https://widgets.givebutter.com/**", (route) =>
 		route.abort(),
 	);
+	await page.goto("/board/");
+	const memberRoute = await page
+		.locator("main a.image-text")
+		.first()
+		.evaluate((link: HTMLAnchorElement) => link.pathname);
 
 	for (const width of [320, 390, 768]) {
 		await page.setViewportSize({ width, height: 800 });
@@ -13,10 +18,11 @@ test("navigation and page content remain usable at 200% text size", async ({
 		for (const route of [
 			"/about/",
 			"/board/",
-			"/board/amanda-clouse/",
+			memberRoute,
 			"/sponsors/lafleur-marketing/",
 		]) {
-			await page.goto(route);
+			const response = await page.goto(route);
+			expect(response?.status(), route).toBe(200);
 			await page.evaluate(() => {
 				document.documentElement.style.fontSize = "200%";
 			});
