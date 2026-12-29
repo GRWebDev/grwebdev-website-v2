@@ -55,22 +55,24 @@ const imageSet = (standard: typeof small, retina: typeof small) =>
 <style>
 	.hero {
 		background-image:
-			linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)), var(--hero-image);
+			linear-gradient(var(--hero-overlay-clr), var(--hero-overlay-clr)),
+			var(--hero-image);
 		background-color: var(--primary-clr);
-		color: #fff;
+		color: var(--tertiary-clr);
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
 
 		@supports (background-image: image-set(url("") 1x)) {
 			background-image:
-				linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)),
+				linear-gradient(var(--hero-overlay-clr), var(--hero-overlay-clr)),
 				image-set(var(--hero-image) 1x, var(--hero-image-retina) 2x);
 		}
 
 		@supports (background-image: image-set(url("") type("image/avif") 1x)) {
 			background-image:
-				linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)), var(--hero-sources);
+				linear-gradient(var(--hero-overlay-clr), var(--hero-overlay-clr)),
+				var(--hero-sources);
 		}
 	}
 

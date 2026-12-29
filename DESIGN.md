@@ -17,7 +17,7 @@ typography:
     fontVariation: "\"wght\" 300, \"wdth\" 75"
   hero:
     fontFamily: "\"Open Sans Variable\", sans-serif"
-    fontSize: "clamp(2.25rem, 4.5vw, 4rem)"
+    fontSize: "calc(2em + 1.5em * var(--fluid-font-progress))"
     fontWeight: 700
     lineHeight: 1.15
   headline:
@@ -51,7 +51,7 @@ typography:
     lineHeight: 1.5
   nav-wide:
     fontFamily: "\"Open Sans Variable\", sans-serif"
-    fontSize: "1rem"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
@@ -68,7 +68,7 @@ components:
   nav-link:
     textColor: "{colors.stage-black}"
     typography: "{typography.nav}"
-    padding: "0 1rem"
+    padding: "0 1em"
   nav-link-wide:
     textColor: "{colors.stage-black}"
     typography: "{typography.nav-wide}"
@@ -77,7 +77,7 @@ components:
     backgroundColor: "{colors.signal-red}"
     textColor: "{colors.room-light}"
     rounded: "{rounded.none}"
-    padding: "0.35em clamp(0.75rem, 3cqi, 1.15rem)"
+    padding: "0.35em calc(0.667em + 0.333em * var(--fluid-font-progress))"
   navigation-disclosure:
     backgroundColor: "{colors.room-light}"
     textColor: "{colors.stage-black}"
@@ -101,7 +101,7 @@ components:
 Name: GRWebDev
 Colors: primary: stage-black oklch(from var(--gray-100) l c h); secondary: signal-red oklch(from var(--red-500) l c h); neutral: room-light oklch(from var(--gray-1000) l c h) (+3 more in the sidecar)
 Fonts: Open Sans Variable (display, hero, headline, title, subheading, body, small, nav, nav-wide)
-Type sizes: display clamp(0.875em, 2.625cqi + 0.25em, 2.375em), hero clamp(2.25rem, 4.5vw, 4rem), headline calc(2 / 3 * 2em + 1 / 3 * 2em * var(--fluid-font-progress)) (+6 more in the frontmatter)
+Type sizes: display clamp(0.875em, 2.625cqi + 0.25em, 2.375em), hero calc(2em + 1.5em * var(--fluid-font-progress)), headline calc(2 / 3 * 2em + 1 / 3 * 2em * var(--fluid-font-progress)) (+6 more in the frontmatter)
 Spacing: hairline 1px, xs 0.5rem, sm 0.75em, md 1em, lg 2ch, xl 3em, cap 1cap
 Radius: none 0
 North Star: "Community Bulletin Board"
